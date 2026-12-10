@@ -1,0 +1,68 @@
+<main>
+  <section class="hero">
+    <div class="copy">
+      <p class="eyebrow">Soft2Labs</p>
+      <h1>AI agents that learn your work <span class="accent">by talking with you.</span></h1>
+      <p class="lead">
+        We build one deeply capable agent foundation that our experts teach in plain conversation, then turn what it
+        learns into focused products for the industries that need them.
+      </p>
+      <div class="actions">
+        <a routerLink="/soft2agent" class="button primary">Meet Soft2Agent</a>
+        <a routerLink="/k2ools" class="button">Our open-source tools</a>
+      </div>
+    </div>
+    <app-logo-story />
+  </section>
+
+  <section class="section" aria-labelledby="what">
+    <header>
+      <p class="eyebrow">What we do</p>
+      <h2 id="what">One agent platform. Many specialised products.</h2>
+      <p class="sub">
+        Most AI products are rebuilt from scratch for every new use. We work the other way round: a single, feature-rich
+        agent foundation learns new skills from the experts who use it, and each proven set of skills becomes a product
+        of its own. Legal and accounting are first in line.
+      </p>
+    </header>
+    <ol class="flow">
+      <li><span class="n">1</span><strong>Teach</strong><span>Experts describe a task. The agent asks the right questions and writes the skill itself.</span></li>
+      <li><span class="n">2</span><strong>Use</strong><span>Teams work with the agent every day, each with the skills and access their role allows.</span></li>
+      <li><span class="n">3</span><strong>Ship</strong><span>Skills that prove themselves are packaged into products for a whole industry.</span></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="beliefs">
+    <header>
+      <p class="eyebrow">What we believe</p>
+      <h2 id="beliefs">Built around people who know their craft.</h2>
+    </header>
+    <ul class="grid">
+      @for (b of beliefs; track b.title) {
+        <li><strong>{{ b.title }}</strong><span>{{ b.text }}</span></li>
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="products">
+    <header>
+      <p class="eyebrow">Products</p>
+      <h2 id="products">What we’re building</h2>
+    </header>
+    <div class="products">
+      <a routerLink="/soft2agent" class="card">
+        <span class="tag">Coming soon</span>
+        <h3>Soft2Agent</h3>
+        <p>Conversational skill development for enterprise AI agents. Teach an agent a new skill by describing it, and hand it to your team the same day.</p>
+        <span class="more">Learn more →</span>
+      </a>
+      <a routerLink="/k2ools" class="card">
+        <span class="tag">Open source</span>
+        <h3>k2ools</h3>
+        <p>Small, sharp command-line tools for the people who keep Kubernetes clusters running.</p>
+        <span class="child">Tools: <code>{{ unklog.name }}</code></span>
+        <span class="more">See the tools →</span>
+      </a>
+    </div>
+  </section>
+</main>

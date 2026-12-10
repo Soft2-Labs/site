@@ -1,0 +1,76 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.wordmark { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+
+.menu { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; }
+.menu > a, .dropdown > a { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; color: var(--text-muted); }
+.menu > a:hover, .dropdown > a:hover, .menu a.active { color: var(--text); }
+.menu a.active { background: var(--accent-soft); }
+.badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.chevron { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+.dropdown { position: relative; }
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 160px;
+  padding: 6px;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  box-shadow: 0 12px 32px oklch(0.2 0.01 70 / 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+/* A bridge over the gap, so the panel stays open while the pointer moves to it. */
+.panel::before { content: ''; position: absolute; inset: -8px 0 auto; height: 8px; }
+.dropdown:hover .panel, .dropdown:focus-within .panel { opacity: 1; visibility: visible; transform: none; }
+.item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 14px; }
+.item:hover { background: var(--accent-soft); }
+
+.github { margin-left: 8px; border: 1px solid var(--border); background: var(--bg-elev); }
+.github:hover { border-color: var(--text-subtle); }
+.github svg { width: 16px; height: 16px; }
+
+/* Footer */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+.bottom .links { display: flex; gap: 18px; }
+.bottom a:hover { color: var(--text); }
+
+@media (max-width: 720px) {
+  .top { flex-direction: column; align-items: flex-start; }
+  .menu { margin-left: -12px; }
+  .github .label { display: none; }
+}

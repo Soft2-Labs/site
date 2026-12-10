@@ -1,0 +1,22 @@
+<main>
+  <section class="hero">
+    <p class="eyebrow">k2ools · open source</p>
+    <h1>Small, sharp tools <span class="accent">for Kubernetes.</span></h1>
+    <p class="lead">
+      Command-line tools for the people who keep clusters running. Each one answers a single question fast, is free to use
+      and Apache-2.0 licensed.
+    </p>
+  </section>
+
+  <section class="tools" aria-label="Tools">
+    <a [href]="unklog.site" class="card tool">
+      <h2><code>{{ unklog.name }}</code></h2>
+      <span class="more">{{ unklog.site.replace('https://', '') }} ↗</span>
+    </a>
+
+    <article class="card next">
+      <span class="tag">In the works</span>
+      <p>More k2ools are on the way, built from the same rule: one problem, one screen, no setup.</p>
+    </article>
+  </section>
+</main>

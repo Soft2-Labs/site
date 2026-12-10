@@ -1,0 +1,48 @@
+<figure class="story">
+  <svg
+    viewBox="-2 -2 36 36"
+    role="img"
+    aria-label="The Soft2Labs mark: an agent, its skills, the people who use it and the products it becomes; together, a person next to an agent."
+    [class.solo]="stage() === 0"
+    [class.lift]="stage() < 2"
+    [class.together]="stage() === 4"
+  >
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="figure human">
+        <g class="part head on">
+          <circle cx="9" cy="9" r="5.6" pathLength="1" class="agent" />
+        </g>
+        <g class="part" [class.on]="stage() >= 2">
+          <path d="M3.4 28.6 L3.4 23 A5.6 5.6 0 0 1 14.6 23 L14.6 28.6 Z" pathLength="1" />
+        </g>
+      </g>
+      <g class="figure robot">
+        <g class="part head" [class.on]="stage() >= 1">
+          <rect x="17.6" y="3.4" width="10.9" height="10.9" rx="2.2" pathLength="1" />
+          <g class="eyes" fill="currentColor" stroke="none">
+            <circle cx="21" cy="8.6" r="1" />
+            <circle cx="25.1" cy="8.6" r="1" />
+          </g>
+        </g>
+        <g class="part columns" [class.on]="stage() >= 3" stroke-width="2.6">
+          <path d="M18.2 28.4 V18" pathLength="1" />
+          <path d="M23 28.4 V18" pathLength="1" />
+          <path d="M27.8 28.4 V18" pathLength="1" />
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <figcaption>
+    <ol class="steps">
+      @for (s of stages; track $index) {
+        <li>
+          <button type="button" [class.active]="$index === stage()" (click)="go($index)" [attr.aria-current]="$index === stage() ? 'step' : null">
+            {{ s.label }}
+          </button>
+        </li>
+      }
+    </ol>
+    <p class="text" aria-live="polite">{{ stages[stage()].text }}</p>
+  </figcaption>
+</figure>

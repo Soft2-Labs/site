@@ -1,0 +1,23 @@
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; padding: 48px 0 80px; }
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-elev);
+}
+.msg { display: flex; flex-direction: column; gap: 6px; max-width: 88%; }
+.msg p { margin: 0; padding: 10px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.5; }
+.you { align-self: flex-end; align-items: flex-end; }
+.you p { background: var(--accent-soft); border-bottom-right-radius: 4px; }
+.agent p { background: var(--bg); border: 1px solid var(--hairline); border-bottom-left-radius: 4px; }
+.who { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--text-subtle); }
+.who app-mark { width: 14px; height: 14px; }
+code { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 24px; }
+}

@@ -1,0 +1,46 @@
+<main>
+  <section class="hero">
+    <div class="copy">
+      <p class="eyebrow">Soft2Agent · coming soon</p>
+      <h1>Conversational skill development for <span class="accent">enterprise AI agents.</span></h1>
+      <p class="lead">
+        Describe a skill. The agent asks the right questions, writes it, tests it and hands it to your team. No IDE, no
+        configuration files, no waiting on a release.
+      </p>
+      <div class="actions">
+        <a [href]="github" class="button primary">Follow along on GitHub</a>
+      </div>
+    </div>
+
+    <div class="chat" aria-label="Example conversation">
+      <div class="msg you">
+        <span class="who">You</span>
+        <p>Create a skill that turns our weekly Slack threads into a one-page brief for the leadership team.</p>
+      </div>
+      <div class="msg agent">
+        <span class="who"><app-mark /> Soft2Agent</span>
+        <p>Which channels should I read, and should the brief call out open decisions separately?</p>
+      </div>
+      <div class="msg you">
+        <span class="who">You</span>
+        <p>#product and #ops. Yes, decisions first.</p>
+      </div>
+      <div class="msg agent">
+        <span class="who"><app-mark /> Soft2Agent</span>
+        <p>Done. I tested <code>weekly-brief</code> on last week’s threads. It’s ready for your team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <header>
+      <p class="eyebrow">What’s inside</p>
+      <h2 id="features">Everything an enterprise agent needs, and a faster way to teach it.</h2>
+    </header>
+    <ul class="grid">
+      @for (f of features; track f.title) {
+        <li><strong>{{ f.title }}</strong><span>{{ f.text }}</span></li>
+      }
+    </ul>
+  </section>
+</main>
